@@ -176,7 +176,7 @@ func summarizeApps(apps []cloud.Application, year int) Apps {
 
 	for _, app := range apps {
 		s.Environments += len(app.Environments)
-		frameworks[cmp.Or(app.Framework, "otro")]++
+		frameworks[cmp.Or(app.Framework, "other")]++
 		regions[app.Region]++
 
 		if app.CreatedAt.Year() == year {
@@ -325,21 +325,21 @@ func persona(d Deploys) Persona {
 
 	switch {
 	case d.Total == 0:
-		return Persona{"zen", "Maestro zen", "Ni un deploy en todo el año. Si no se toca, no se rompe."}
+		return Persona{"zen", "Zen Master", "Not a single deploy all year. If you don't touch it, it can't break."}
 	case share(d.LateNight) >= 0.15:
-		return Persona{"owl", "Búho nocturno", "Tus mejores deploys salen cuando el resto del mundo duerme."}
+		return Persona{"owl", "Night Owl", "Your best deploys ship while everyone else is asleep."}
 	case share(d.FridayDeploys) >= 0.2:
-		return Persona{"friday", "Deploy de viernes", "Las reglas son para otros. Viernes, 17 hs, a producción."}
+		return Persona{"friday", "Friday Deployer", "Rules are for other people. Friday, 5 PM, straight to production."}
 	case d.Total >= 1000:
-		return Persona{"machine", "Máquina de deploys", "Push to deploy no es una feature, es tu estilo de vida."}
+		return Persona{"machine", "Deploy Machine", "Push to deploy isn't a feature. It's your lifestyle."}
 	case d.SuccessRate >= 0.98 && d.Total >= 20:
-		return Persona{"surgeon", "Cirujano", "Casi ningún deploy fallido. Precisión quirúrgica."}
+		return Persona{"surgeon", "Surgeon", "Barely a failed deploy all year. Surgical precision."}
 	case d.LongestStreak >= 10:
-		return Persona{"streak", "Constancia pura", "Deployaste días seguidos sin parar. Disciplina de hierro."}
+		return Persona{"streak", "Streak Keeper", "Day after day after day. Iron discipline."}
 	case share(d.FixCommits) >= 0.4:
-		return Persona{"firefighter", "Bombero", "Fix, fix, fix. Apagaste todos los incendios del año."}
+		return Persona{"firefighter", "Firefighter", "Fix, fix, fix. You put out every fire this year."}
 	default:
-		return Persona{"artisan", "Artesano", "Deploys a ritmo propio, con cariño y sin apuro."}
+		return Persona{"artisan", "Artisan", "Shipping at your own pace, with care and no rush."}
 	}
 }
 

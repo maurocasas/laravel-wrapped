@@ -21,7 +21,7 @@ func TestSummarizeFacts(t *testing.T) {
 	assertEqual(t, "weekend deploys", f.WeekendDeploys, 3)
 	assertEqual(t, "early bird", f.EarlyBird.Message, "Revert checkout")
 	assertEqual(t, "night owl", f.NightOwl.Message, "Fix checkout")
-	assertEqual(t, "holiday", f.Holidays[0], Count{"Año Nuevo", 1})
+	assertEqual(t, "holiday", f.Holidays[0], Count{"New Year's Day", 1})
 	assertEqual(t, "longest break", *f.LongestBreak, Break{From: "2026-01-03", To: "2026-01-20", Days: 16})
 	assertEqual(t, "clean run", f.CleanRun, 3)
 	assertEqual(t, "recovery minutes", f.RecoveryMinutes, 30.0)

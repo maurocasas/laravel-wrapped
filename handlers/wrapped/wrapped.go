@@ -88,9 +88,9 @@ func Show(r *web.Request) *web.Response {
 func tokenProblem(err error) (string, bool) {
 	switch {
 	case errors.Is(err, cloud.ErrUnauthorized):
-		return "Laravel Cloud rechazó el token: revisá que esté bien copiado y que no haya vencido.", true
+		return "Laravel Cloud rejected this token. Check that it was copied correctly and hasn't expired.", true
 	case errors.Is(err, cloud.ErrForbidden):
-		return "Al token le faltan permisos. Necesita al menos application.view y environment.view.", true
+		return "This token is missing permissions. It needs at least application.view and environment.view.", true
 	}
 
 	return "", false

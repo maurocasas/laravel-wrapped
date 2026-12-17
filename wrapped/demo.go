@@ -45,7 +45,7 @@ func Demo(year int) Wrapped {
 			WeekendDeploys:  56,
 			EarlyBird:       &Moment{Application: "api", Environment: "production", Message: "Morning hotfix", Branch: "main", Seconds: 71, At: time.Date(year, time.May, 6, 5, 48, 0, 0, time.UTC)},
 			NightOwl:        &Moment{Application: "worker", Environment: "production", Message: "please work", Branch: "main", Seconds: 140, At: time.Date(year, time.August, 14, 3, 27, 0, 0, time.UTC)},
-			Holidays:        []Count{{"Navidad", 2}, {"Año Nuevo", 1}},
+			Holidays:        []Count{{"Christmas", 2}, {"New Year's Day", 1}},
 			LongestBreak:    &Break{From: "2026-07-11", To: "2026-07-27", Days: 15},
 			CleanRun:        142,
 			RecoveryMinutes: 23,
@@ -62,6 +62,6 @@ func Demo(year int) Wrapped {
 			HoursBetween:    6.8,
 			BusiestHour:     &HourSpan{Date: "2026-09-24", Hour: 15, Count: 11},
 		},
-		Persona: Persona{"friday", "Deploy de viernes", "Las reglas son para otros. Viernes, 17 hs, a producción."},
+		Persona: Persona{"friday", "Friday Deployer", "Rules are for other people. Friday, 5 PM, straight to production."},
 	}
 }

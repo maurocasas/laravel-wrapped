@@ -24,7 +24,7 @@ export default function Home({ year }: Props) {
                             Laravel Wrapped <span className="text-muted">{year}</span>
                         </span>
                         <Link href="/demo" className="flex items-center gap-2 bg-coal px-3.5 py-2 text-sm font-medium text-paper">
-                            Ver un ejemplo <span aria-hidden>›</span>
+                            See an example <span aria-hidden>›</span>
                         </Link>
                     </div>
                 </header>
@@ -36,7 +36,7 @@ export default function Home({ year }: Props) {
                             Year in review · Laravel Cloud
                         </p>
                         <h1 className="max-w-xl text-4xl leading-[1.1] font-medium tracking-[-0.045em] sm:text-5xl">
-                            Tu {year} en Laravel Cloud. <span className="text-muted">Deploys, rachas, horarios raros y viernes peligrosos.</span>
+                            Your {year} on Laravel Cloud. <span className="text-muted">Deploys, streaks, odd hours and risky Fridays.</span>
                         </h1>
 
                         <Form action="/wrapped" method="post" className="mt-10 max-w-xl">
@@ -53,7 +53,7 @@ export default function Home({ year }: Props) {
                                             name="token"
                                             autoComplete="off"
                                             spellCheck={false}
-                                            placeholder="Pegá tu token de Laravel Cloud"
+                                            placeholder="Paste your Laravel Cloud token"
                                             className="flex-1 border border-line-strong bg-white px-3.5 py-2.5 font-mono text-sm tracking-normal outline-none placeholder:text-muted focus:border-ink"
                                         />
                                         <button
@@ -61,13 +61,13 @@ export default function Home({ year }: Props) {
                                             disabled={processing}
                                             className="flex items-center justify-center gap-2 bg-coal px-4 py-2.5 text-sm font-medium text-paper transition active:translate-y-px disabled:cursor-wait disabled:opacity-60"
                                         >
-                                            {processing ? 'Leyendo tu año…' : 'Ver mi Wrapped'} <span aria-hidden>›</span>
+                                            {processing ? 'Reading your year…' : 'See my Wrapped'} <span aria-hidden>›</span>
                                         </button>
                                     </div>
                                     {errors.token && <p className="mt-2 text-sm text-laravel">{errors.token}</p>}
                                     {processing && (
                                         <p className="mt-2 font-mono text-xs tracking-normal text-muted">
-                                            Recorriendo todos tus deploys de {year}. Puede tardar hasta un minuto.
+                                            Going through all your {year} deploys. This can take up to a minute.
                                         </p>
                                     )}
                                 </>
@@ -75,11 +75,11 @@ export default function Home({ year }: Props) {
                         </Form>
 
                         <ol className="mt-12 max-w-xl border-t border-line">
-                            <Step n="01" title="Creá un token de solo lectura">
-                                En Laravel Cloud, entrá a la configuración de tu organización y después a{' '}
-                                <b className="font-medium text-ink">API tokens</b>. Elegí que venza en 1 o 7 días.
+                            <Step n="01" title="Create a read-only token">
+                                In Laravel Cloud, open your organization settings and go to{' '}
+                                <b className="font-medium text-ink">API tokens</b>. Set it to expire in 1 or 7 days.
                             </Step>
-                            <Step n="02" title="Dale solo permisos de lectura">
+                            <Step n="02" title="Give it read permissions only">
                                 <span className="mt-1 flex flex-wrap gap-1.5">
                                     {permissions.map((p) => (
                                         <code key={p} className="border border-line bg-white px-1.5 py-0.5 font-mono text-xs tracking-normal text-ink">
@@ -88,9 +88,8 @@ export default function Home({ year }: Props) {
                                     ))}
                                 </span>
                             </Step>
-                            <Step n="03" title="No guardamos tu token">
-                                Se usa una sola vez para leer tus datos. Lo que queda son las estadísticas, 30 días, para que puedas compartir el
-                                link.
+                            <Step n="03" title="We don't store your token">
+                                It's used once to read your data. Only the stats are kept, for 30 days, so you can share the link.
                             </Step>
                         </ol>
                     </section>
@@ -99,21 +98,21 @@ export default function Home({ year }: Props) {
                         <div className="theme-cloud relative w-full overflow-hidden rounded-[6px] p-5 text-white">
                             <GridLines />
                             <p className="relative flex items-center gap-1.5 font-mono text-[11px] tracking-normal text-white/70 uppercase">
-                                <span className="inline-block h-3 w-1.5 bg-white" /> Deploys por mes
+                                <span className="inline-block h-3 w-1.5 bg-white" /> Deploys per month
                             </p>
                             <div className="relative my-6">
                                 <IsoBars values={preview} highlight={10} height={240} />
                             </div>
-                            <p className="relative text-7xl leading-none font-medium tracking-[-0.06em]">1.284</p>
-                            <p className="relative mt-2 font-mono text-xs tracking-normal text-white/70 uppercase">Deploys en {year} · ejemplo</p>
+                            <p className="relative text-7xl leading-none font-medium tracking-[-0.06em]">1,284</p>
+                            <p className="relative mt-2 font-mono text-xs tracking-normal text-white/70 uppercase">Deploys in {year} · example</p>
                         </div>
                     </aside>
                 </main>
 
                 <footer className="border-t border-line">
                     <div className="mx-auto flex max-w-6xl justify-between border-x border-line px-6 py-3 font-mono text-[11px] tracking-normal text-muted">
-                        <span>Hecho con Laravel for Go</span>
-                        <span>Proyecto independiente, no afiliado a Laravel</span>
+                        <span>Built with Laravel for Go</span>
+                        <span>Independent project, not affiliated with Laravel</span>
                     </div>
                 </footer>
             </div>

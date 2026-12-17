@@ -52,11 +52,11 @@ type entry struct {
 }
 
 var holidays = map[string]string{
-	"01-01": "Año Nuevo",
-	"02-14": "San Valentín",
-	"12-24": "Nochebuena",
-	"12-25": "Navidad",
-	"12-31": "Fin de año",
+	"01-01": "New Year's Day",
+	"02-14": "Valentine's Day",
+	"12-24": "Christmas Eve",
+	"12-25": "Christmas",
+	"12-31": "New Year's Eve",
 }
 
 var lazyMessages = []string{"wip", "fix", "fixes", "test", "testing", "asdf", "update", "updates", "changes", "minor", "tmp", "temp", "stuff", "cambios", "arreglos", "prueba"}

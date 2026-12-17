@@ -95,9 +95,9 @@ interface Story {
 }
 
 const STORY_MS = 7000;
-const monthNames = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const weekdays = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const number = new Intl.NumberFormat('es-AR');
+const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const number = new Intl.NumberFormat('en-US');
 
 export default function Wrapped({ wrapped, demo = false }: { wrapped: WrappedData; demo?: boolean }) {
     const stories = buildStories(wrapped, demo);
@@ -137,10 +137,10 @@ export default function Wrapped({ wrapped, demo = false }: { wrapped: WrappedDat
                             {wrapped.organization} · {String(index + 1).padStart(2, '0')}/{String(stories.length).padStart(2, '0')}
                         </span>
                         <div className="flex items-center gap-2">
-                            <NavButton label="Anterior" onClick={() => go(-1)} disabled={index === 0}>
+                            <NavButton label="Previous" onClick={() => go(-1)} disabled={index === 0}>
                                 ‹
                             </NavButton>
-                            <NavButton label="Siguiente" onClick={() => go(1)} disabled={index === last}>
+                            <NavButton label="Next" onClick={() => go(1)} disabled={index === last}>
                                 ›
                             </NavButton>
                         </div>
@@ -182,8 +182,8 @@ export default function Wrapped({ wrapped, demo = false }: { wrapped: WrappedDat
                         </div>
 
                         <div className="absolute inset-0 z-20 flex">
-                            <button aria-label="Anterior" className="h-full w-1/3 cursor-w-resize" onClick={() => go(-1)} />
-                            <button aria-label="Siguiente" className="h-full w-2/3 cursor-e-resize" onClick={() => go(1)} />
+                            <button aria-label="Previous" className="h-full w-1/3 cursor-w-resize" onClick={() => go(-1)} />
+                            <button aria-label="Next" className="h-full w-2/3 cursor-e-resize" onClick={() => go(1)} />
                         </div>
 
                         <div key={story.key} className="relative z-10 flex flex-1 animate-[rise_500ms_cubic-bezier(0.22,1,0.36,1)_backwards] flex-col">
@@ -194,8 +194,8 @@ export default function Wrapped({ wrapped, demo = false }: { wrapped: WrappedDat
 
                 <footer className="border-t border-line">
                     <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-x border-line px-5 py-3 font-mono text-[11px] tracking-normal text-muted">
-                        <span>Tocá los costados para avanzar · mantené apretado para pausar</span>
-                        <span>Horario de {wrapped.timezone} · Proyecto independiente, no afiliado a Laravel</span>
+                        <span>Tap the sides to move · press and hold to pause</span>
+                        <span>Times in {wrapped.timezone} · Independent project, not affiliated with Laravel</span>
                     </div>
                 </footer>
             </div>
@@ -217,14 +217,14 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
         'cloud',
         'grid',
         <>
-            <Headline muted="Este fue tu año en Laravel Cloud.">{w.organization}.</Headline>
+            <Headline muted="This was your year on Laravel Cloud.">{sentence(w.organization)}</Headline>
             <div className="my-auto">
                 <IsoBars values={d.byMonth} highlight={indexOfMax(d.byMonth)} height={250} />
             </div>
             <Stat value={w.year} label="Wrapped" plain />
             {!w.tokenReadOnly && !demo && (
                 <p className="mt-3 border border-(--line) bg-(--tile) px-3 py-2 font-mono text-[11px] tracking-normal">
-                    El token que usaste puede escribir. La próxima, usá uno de solo lectura.
+                    The token you used can write. Next time, use a read-only one.
                 </p>
             )}
         </>,
@@ -237,7 +237,7 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
             'coal',
             'grain',
             <>
-                <Headline muted="Si no se toca, no se rompe.">Cero deploys en {w.year}.</Headline>
+                <Headline muted="If you don't touch it, it can't break.">Zero deploys in {w.year}.</Headline>
                 <div className="mt-auto">
                     <Stat value={0} label="deploys" />
                 </div>
@@ -246,26 +246,26 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
     } else {
         add(
             'total',
-            'Deploys del año',
+            'Deploys this year',
             'coal',
             'grain',
             <>
-                <Headline muted={`Repartidos en ${number.format(d.activeDays)} días.`}>Este año no paraste de deployar.</Headline>
+                <Headline muted={`Spread across ${number.format(d.activeDays)} days.`}>You never stopped shipping this year.</Headline>
                 <div className="my-auto text-laravel">
                     <IsoTower levels={Math.ceil(Math.log10(d.total + 1) * 3)} height={240} />
                 </div>
-                <Stat value={d.total} label={`deploys · uno cada ${formatHours(f.hoursBetween)}`} />
+                <Stat value={d.total} label={`deploys · one every ${formatHours(f.hoursBetween)}`} />
             </>,
         );
 
         add(
             'minutes',
-            'Minutos de build',
+            'Build minutes',
             'paper',
             undefined,
             <>
-                <Headline muted="Medido en cosas más divertidas que un build.">
-                    {number.format(Math.round(d.totalMinutes))} minutos compilando.
+                <Headline muted="Measured in things more fun than a build.">
+                    {number.format(Math.round(d.totalMinutes))} minutes of building.
                 </Headline>
                 <div className="my-auto text-laravel">
                     <IsoTower levels={Math.ceil(Math.log10(d.totalMinutes + 1) * 2.5)} height={190} />
@@ -273,10 +273,10 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
                 <div>
                     <Rows
                         items={[
-                            { name: 'Películas', count: Math.max(1, Math.round(d.totalMinutes / 120)) },
-                            { name: 'Canciones', count: Math.round(d.totalMinutes / 3.5) },
-                            { name: 'Cafés', count: Math.max(1, Math.round(d.totalMinutes / 5)) },
-                            { name: 'Partidos de fútbol', count: Math.max(1, Math.round(d.totalMinutes / 90)) },
+                            { name: 'Movies', count: Math.max(1, Math.round(d.totalMinutes / 120)) },
+                            { name: 'Songs', count: Math.round(d.totalMinutes / 3.5) },
+                            { name: 'Coffees', count: Math.max(1, Math.round(d.totalMinutes / 5)) },
+                            { name: 'Football matches', count: Math.max(1, Math.round(d.totalMinutes / 90)) },
                         ]}
                     />
                 </div>
@@ -287,37 +287,37 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
         const quietest = indexOfMin(d.byMonth);
         add(
             'months',
-            'Mes a mes',
+            'Month by month',
             'laravel',
             'grain',
             <>
-                <Headline muted={`El más tranquilo: ${monthNames[quietest]}, con ${number.format(d.byMonth[quietest])}.`}>
-                    Tu mes más intenso fue {monthNames[busiest]}.
+                <Headline muted={`The quietest: ${monthNames[quietest]}, with ${number.format(d.byMonth[quietest])}.`}>
+                    Your busiest month was {monthNames[busiest]}.
                 </Headline>
                 <div className="my-auto">
                     <IsoBars values={d.byMonth} highlight={busiest} height={260} />
                 </div>
-                <Stat value={d.byMonth[busiest]} label={`deploys en ${monthNames[busiest]}`} />
+                <Stat value={d.byMonth[busiest]} label={`deploys in ${monthNames[busiest]}`} />
             </>,
         );
 
         add(
             'hour',
-            'Hora pico',
+            'Peak hour',
             'cloud',
             'grid',
             <>
-                <Headline muted={`Y tu día favorito, el ${weekdays[indexOfMax(d.byWeekday)]}.`}>Tu hora favorita para deployar.</Headline>
+                <Headline muted={`And your favorite day: ${weekdays[indexOfMax(d.byWeekday)]}.`}>Your favorite hour to deploy.</Headline>
                 <p className="mt-6 text-[96px] leading-[0.9] font-medium tracking-[-0.06em]">{String(d.peakHour).padStart(2, '0')}:00</p>
                 <HourStrip values={d.byHour} highlight={d.peakHour} />
                 <div className="mt-auto">
-                    {f.earlyBird && <MomentRow label="Madrugador" time={formatTime(f.earlyBird.at)} moment={f.earlyBird} />}
-                    {f.nightOwl && <MomentRow label="Trasnochado" time={formatTime(f.nightOwl.at)} moment={f.nightOwl} />}
+                    {f.earlyBird && <MomentRow label="Early bird" time={formatTime(f.earlyBird.at)} moment={f.earlyBird} />}
+                    {f.nightOwl && <MomentRow label="Night owl" time={formatTime(f.nightOwl.at)} moment={f.nightOwl} />}
                     {f.busiestHour && f.busiestHour.count > 1 && (
                         <MomentRow
-                            label="Hora récord"
+                            label="Record hour"
                             time={`${f.busiestHour.count}×`}
-                            detail={`entre las ${f.busiestHour.hour} y las ${f.busiestHour.hour + 1}, el ${formatDate(f.busiestHour.date)}`}
+                            detail={`between ${formatHour(f.busiestHour.hour)} and ${formatHour(f.busiestHour.hour + 1)} on ${formatDate(f.busiestHour.date)}`}
                         />
                     )}
                 </div>
@@ -326,28 +326,28 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
 
         add(
             'friday',
-            'Dato curioso',
+            'Fun fact',
             'olive',
             'grain',
             <>
                 <Headline
                     muted={
                         d.fridayDeploys === 0
-                            ? 'Respetaste la regla de oro.'
+                            ? 'You respected the golden rule.'
                             : d.fridayDeploys / d.total > 0.2
-                              ? 'El fin de semana es para monitorear.'
-                              : 'Con moderación, como corresponde.'
+                              ? 'Weekends are for monitoring.'
+                              : 'In moderation, as it should be.'
                     }
                 >
-                    ¿Miedo a los viernes?
+                    Afraid of Fridays?
                 </Headline>
                 <div className="mt-auto">
-                    <Stat value={d.fridayDeploys} label="deploys un viernes" />
+                    <Stat value={d.fridayDeploys} label="deploys on a Friday" />
                     <div className="mt-6">
                         <Rows
                             items={[
-                                { name: 'Fin de semana', count: f.weekendDeploys },
-                                { name: 'De madrugada', count: d.lateNight },
+                                { name: 'On weekends', count: f.weekendDeploys },
+                                { name: 'Between midnight and 5 AM', count: d.lateNight },
                                 ...(f.holidays ?? []),
                             ]}
                         />
@@ -358,21 +358,21 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
 
         add(
             'streak',
-            'Constancia',
+            'Consistency',
             'paper',
             undefined,
             <>
-                <Headline muted={d.busiestDay ? `Tu día récord: ${formatDate(d.busiestDay.date)}, con ${d.busiestDay.count} deploys.` : ''}>
-                    Tu racha más larga.
+                <Headline muted={d.busiestDay ? `Your record day: ${formatDate(d.busiestDay.date)}, with ${d.busiestDay.count} deploys.` : ''}>
+                    Your longest streak.
                 </Headline>
                 <div className="my-auto">
-                    <Stat value={d.longestStreak} label={d.longestStreak === 1 ? 'día seguido' : 'días seguidos deployando'} />
+                    <Stat value={d.longestStreak} label={d.longestStreak === 1 ? 'day in a row' : 'days in a row deploying'} />
                 </div>
                 {f.longestBreak && (
-                    <Panel label="Tus vacaciones más largas">
-                        <p className="text-4xl font-medium tracking-[-0.05em]">{f.longestBreak.days} días sin deployar</p>
+                    <Panel label="Your longest vacation">
+                        <p className="text-4xl font-medium tracking-[-0.05em]">{f.longestBreak.days} days without deploying</p>
                         <p className="mt-1 text-sm text-(--muted)">
-                            Del {formatDate(f.longestBreak.from)} al {formatDate(f.longestBreak.to)}.
+                            From {formatDate(f.longestBreak.from)} to {formatDate(f.longestBreak.to)}.
                         </p>
                     </Panel>
                 )}
@@ -387,7 +387,7 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
                 'paper',
                 undefined,
                 <>
-                    <Headline muted={`${first.name} se llevó ${number.format(first.count)} deploys.`}>Tus apps más deployadas.</Headline>
+                    <Headline muted={`${first.name} took ${number.format(first.count)} deploys.`}>Your most deployed apps.</Headline>
                     <div className="mt-auto">
                         <Rows items={d.topApplications} bars />
                     </div>
@@ -397,35 +397,35 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
 
         add(
             'speed',
-            'Velocidad',
+            'Speed',
             'coal',
             'grain',
             <>
-                <Headline muted="Build más deploy, contando solo los que salieron bien.">Un deploy tuyo tarda en promedio</Headline>
+                <Headline muted="Build plus deploy, counting only the ones that succeeded.">Your average deploy takes</Headline>
                 <p className="mt-6 text-[88px] leading-[0.9] font-medium tracking-[-0.06em] text-laravel">{formatDuration(d.averageSeconds)}</p>
                 <div className="mt-auto">
-                    {d.fastest && <MomentRow label="Más rápido" time={formatDuration(d.fastest.seconds)} moment={d.fastest} />}
-                    {d.slowest && <MomentRow label="Más lento" time={formatDuration(d.slowest.seconds)} moment={d.slowest} />}
+                    {d.fastest && <MomentRow label="Fastest" time={formatDuration(d.fastest.seconds)} moment={d.fastest} />}
+                    {d.slowest && <MomentRow label="Slowest" time={formatDuration(d.slowest.seconds)} moment={d.slowest} />}
                 </div>
             </>,
         );
 
         add(
             'success',
-            'Puntería',
+            'Accuracy',
             'cloud',
             'grid',
             <>
-                <Headline muted={d.successRate >= 0.95 ? 'Precisión quirúrgica.' : 'Romper cosas también es parte del proceso.'}>
-                    Tus deploys que salieron bien.
+                <Headline muted={d.successRate >= 0.95 ? 'Surgical precision.' : 'Breaking things is part of the process.'}>
+                    Your deploys that succeeded.
                 </Headline>
                 <div className="my-auto">
-                    <Stat value={Math.round(d.successRate * 100)} suffix="%" label={`${number.format(d.succeeded)} exitosos · ${number.format(d.failed)} fallidos`} />
+                    <Stat value={Math.round(d.successRate * 100)} suffix="%" label={`${number.format(d.succeeded)} succeeded · ${number.format(d.failed)} failed`} />
                 </div>
                 <div className="grid grid-cols-2 gap-px border border-(--line) bg-(--line)">
-                    <Cell value={number.format(f.cleanRun)} label="seguidos sin fallar" />
-                    <Cell value={f.recoveryMinutes > 0 ? formatMinutes(f.recoveryMinutes) : '—'} label="para arreglar uno roto" />
-                    {f.mostFailedApp && <Cell value={f.mostFailedApp.name} label={`la app rebelde · ${f.mostFailedApp.count} fallos`} wide />}
+                    <Cell value={number.format(f.cleanRun)} label="in a row without failing" />
+                    <Cell value={f.recoveryMinutes > 0 ? formatMinutes(f.recoveryMinutes) : '—'} label="to fix a broken one" />
+                    {f.mostFailedApp && <Cell value={f.mostFailedApp.name} label={`the rebel app · ${f.mostFailedApp.count} failures`} wide />}
                 </div>
             </>,
         );
@@ -433,11 +433,11 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
         if (f.topWords?.length || f.shortestMessage) {
             add(
                 'commits',
-                'Tus commits',
+                'Your commits',
                 'laravel',
                 'grain',
                 <>
-                    <Headline muted="La palabra que más escribiste en tus commits.">Tu palabra del año.</Headline>
+                    <Headline muted="The word you wrote most in your commits.">Your word of the year.</Headline>
                     {f.topWords?.[0] && (
                         <p className="mt-6 text-[56px] leading-none font-medium tracking-[-0.05em] break-all">“{f.topWords[0].name}”</p>
                     )}
@@ -451,15 +451,15 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
                     <div className="mt-auto">
                         <Rows
                             items={[
-                                { name: 'Con “fix” o “bug”', count: d.fixCommits },
-                                { name: 'Mensajes vagos', count: f.lazyCommits },
+                                { name: 'With “fix” or “bug”', count: d.fixCommits },
+                                { name: 'Lazy messages', count: f.lazyCommits },
                                 { name: 'Reverts', count: f.reverts },
-                                { name: 'Caracteres del commit más largo', count: f.longestMessage },
+                                { name: 'Characters in your longest commit', count: f.longestMessage },
                             ]}
                         />
                         {f.shortestMessage && (
                             <p className="mt-4 text-sm text-(--muted)">
-                                Tu commit más corto: <span className="font-mono text-(--fg)">{f.shortestMessage}</span>. Poesía.
+                                Your shortest commit: <span className="font-mono text-(--fg)">{f.shortestMessage}</span>. Poetry.
                             </p>
                         )}
                     </div>
@@ -470,20 +470,20 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
         if (d.topDeployers?.length) {
             add(
                 'team',
-                'El equipo',
+                'The team',
                 'paper',
                 undefined,
                 <>
                     <Headline
-                        muted={`${f.uniqueAuthors} ${f.uniqueAuthors === 1 ? 'persona' : 'personas'}, ${f.uniqueBranches} ${f.uniqueBranches === 1 ? 'branch' : 'branches'}.`}
+                        muted={`${f.uniqueAuthors} ${f.uniqueAuthors === 1 ? 'person' : 'people'}, ${f.uniqueBranches} ${f.uniqueBranches === 1 ? 'branch' : 'branches'}.`}
                     >
-                        Quién más apretó el botón.
+                        Who pushed the button the most.
                     </Headline>
                     <div className="mt-auto">
                         <Rows items={d.topDeployers} bars />
                         {f.longestBranch.length > 20 && (
                             <p className="mt-4 text-sm text-(--muted)">
-                                Branch con el nombre más largo: <span className="font-mono break-all text-(--fg)">{f.longestBranch}</span>
+                                Longest branch name: <span className="font-mono break-all text-(--fg)">{f.longestBranch}</span>
                             </p>
                         )}
                     </div>
@@ -494,21 +494,21 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
 
     add(
         'infra',
-        'Infraestructura',
+        'Infrastructure',
         'olive',
         'grain',
         <>
-            <Headline muted={a.newest ? `La última que creaste: ${a.newest.name}.` : `En ${a.regions?.length ?? 0} regiones.`}>
-                Lo que tenés corriendo en Cloud.
+            <Headline muted={a.newest ? `The newest one: ${a.newest.name}.` : `Across ${a.regions?.length ?? 0} regions.`}>
+                What you're running on Cloud.
             </Headline>
             <div className="mt-auto grid grid-cols-2 gap-px border border-(--line) bg-(--line)">
-                <Cell value={number.format(a.total)} label="aplicaciones" />
+                <Cell value={number.format(a.total)} label="applications" />
                 <Cell value={number.format(a.environments)} label="environments" />
-                <Cell value={number.format(a.createdThisYear)} label={`apps nuevas en ${w.year}`} />
+                <Cell value={number.format(a.createdThisYear)} label={`new apps in ${w.year}`} />
                 {w.infrastructure.available ? (
-                    <Cell value={number.format(sum(w.infrastructure.databases) + sum(w.infrastructure.caches))} label="bases y caches" />
+                    <Cell value={number.format(sum(w.infrastructure.databases) + sum(w.infrastructure.caches))} label="databases and caches" />
                 ) : (
-                    <Cell value={number.format(a.regions?.length ?? 0)} label="regiones" />
+                    <Cell value={number.format(a.regions?.length ?? 0)} label="regions" />
                 )}
             </div>
             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -523,19 +523,19 @@ function buildStories(w: WrappedData, demo: boolean): Story[] {
 
     add(
         'persona',
-        'Tu personalidad Cloud',
+        'Your Cloud personality',
         'coal',
         'grain',
         <>
-            <Headline muted={w.persona.description}>En {w.year} fuiste</Headline>
+            <Headline muted={w.persona.description}>In {w.year} you were</Headline>
             <div className="my-auto text-laravel">
                 <IsoBars values={chunk(d.byHour, 3)} highlight={Math.floor(d.peakHour / 3)} height={220} />
             </div>
-            <p className="text-[52px] leading-[0.95] font-medium tracking-[-0.055em]">{w.persona.title}.</p>
+            <p className="text-[52px] leading-[0.95] font-medium tracking-[-0.055em]">{sentence(w.persona.title)}</p>
         </>,
     );
 
-    add('summary', 'Resumen', 'cloud', 'grid', <Summary w={w} demo={demo} />);
+    add('summary', 'Summary', 'cloud', 'grid', <Summary w={w} demo={demo} />);
 
     return stories;
 }
@@ -556,31 +556,31 @@ function Summary({ w, demo }: { w: WrappedData; demo: boolean }) {
 
     return (
         <>
-            <Headline muted={`Laravel Wrapped ${w.year}.`}>{w.organization}.</Headline>
+            <Headline muted={`Laravel Wrapped ${w.year}.`}>{sentence(w.organization)}</Headline>
             <div className="my-auto grid grid-cols-2 gap-px border border-(--line) bg-(--line)">
                 <Cell value={number.format(d.total)} label="deploys" />
-                <Cell value={`${Math.round(d.successRate * 100)}%`} label="de éxito" />
-                <Cell value={`${String(d.peakHour).padStart(2, '0')}:00`} label="hora favorita" />
-                <Cell value={number.format(d.longestStreak)} label="días de racha" />
-                <Cell value={w.persona.title} label="personalidad" wide />
-                {d.topApplications?.[0] && <Cell value={d.topApplications[0].name} label="app estrella" wide />}
+                <Cell value={`${Math.round(d.successRate * 100)}%`} label="success rate" />
+                <Cell value={`${String(d.peakHour).padStart(2, '0')}:00`} label="favorite hour" />
+                <Cell value={number.format(d.longestStreak)} label="day streak" />
+                <Cell value={w.persona.title} label="personality" wide />
+                {d.topApplications?.[0] && <Cell value={d.topApplications[0].name} label="star app" wide />}
             </div>
             <div className="relative z-30 mt-5 flex flex-wrap gap-2">
                 {!demo && (
                     <button onClick={share} className="flex items-center gap-2 bg-coal px-4 py-2.5 text-sm font-medium text-paper">
-                        {copied ? 'Link copiado' : 'Compartir'} <span aria-hidden>›</span>
+                        {copied ? 'Link copied' : 'Share'} <span aria-hidden>›</span>
                     </button>
                 )}
                 <Link
                     href="/"
                     className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium ${demo ? 'bg-coal text-paper' : 'border border-(--line) bg-(--tile)'}`}
                 >
-                    {demo ? 'Hacer el mío' : 'Hacer otro'} <span aria-hidden>›</span>
+                    {demo ? 'Make mine' : 'Make another'} <span aria-hidden>›</span>
                 </Link>
             </div>
             <p className="mt-3 font-mono text-[10px] tracking-normal text-(--muted)">
-                {demo ? 'Datos de ejemplo.' : 'Cualquiera con el link puede verlo durante 30 días.'}
-                {w.truncated && ' Leímos los primeros 60 environments.'}
+                {demo ? 'Sample data.' : 'Anyone with the link can see it for 30 days.'}
+                {w.truncated && ' We read the first 60 environments.'}
             </p>
         </>
     );
@@ -752,25 +752,34 @@ function formatDuration(seconds: number): string {
 function formatMinutes(minutes: number): string {
     if (minutes < 60) return `${Math.round(minutes)} min`;
     if (minutes < 60 * 48) return `${Math.round(minutes / 60)} h`;
-    return `${Math.round(minutes / 60 / 24)} días`;
+    return `${Math.round(minutes / 60 / 24)} days`;
 }
 
 function formatHours(hours: number): string {
     if (hours <= 0) return '—';
     if (hours < 1) return `${Math.max(1, Math.round(hours * 60))} min`;
     if (hours < 48) return `${Math.round(hours)} h`;
-    return `${Math.round(hours / 24)} días`;
+    return `${Math.round(hours / 24)} days`;
 }
 
 function formatDate(date: string): string {
     const [, m, d] = date.split('-').map(Number);
-    return `${d} de ${monthNames[m - 1]}`;
+    return `${monthNames[m - 1]} ${d}`;
+}
+
+function formatHour(hour: number): string {
+    const h = hour % 24;
+    return `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
 // The server already shifted times to the visitor's timezone, so the wall-clock digits are read as-is...
 function formatTime(iso: string): string {
     const match = iso.match(/T(\d{2}):(\d{2})/);
     return match ? `${match[1]}:${match[2]}` : '';
+}
+
+function sentence(text: string): string {
+    return /[.!?]$/.test(text) ? text : `${text}.`;
 }
 
 function chunk(values: number[], size: number): number[] {
