@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wrapped",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "go build -o app . && ./app"],
+      "port": 8000
+    }
+  ]
+}

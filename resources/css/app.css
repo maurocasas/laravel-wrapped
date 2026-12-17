@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../storage';
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --color-paper: #fdfdfc;
+    --color-sand: #f1f0ef;
+    --color-line: #e9e8e6;
+    --color-line-strong: #dad9d6;
+    --color-ink: #21201c;
+    --color-coal: #111110;
+    --color-muted: #8d8d86;
+    --color-cloud: #0057ff;
+    --color-laravel: #f53003;
+    --color-olive: #80874f;
+}
+
+.theme-cloud {
+    background: var(--color-cloud);
+    --card: var(--color-cloud);
+    --fg: #ffffff;
+    --muted: rgb(255 255 255 / 0.68);
+    --line: rgb(255 255 255 / 0.3);
+    --tile: rgb(0 0 0 / 0.14);
+    --accent: #ffffff;
+}
+
+.theme-laravel {
+    background: var(--color-laravel);
+    --card: var(--color-laravel);
+    --fg: #ffffff;
+    --muted: rgb(255 255 255 / 0.72);
+    --line: rgb(255 255 255 / 0.32);
+    --tile: rgb(0 0 0 / 0.12);
+    --accent: #ffffff;
+}
+
+.theme-coal {
+    background: var(--color-coal);
+    --card: var(--color-coal);
+    --fg: #fdfdfc;
+    --muted: #8d8d86;
+    --line: rgb(255 255 255 / 0.14);
+    --tile: rgb(255 255 255 / 0.04);
+    --accent: var(--color-laravel);
+}
+
+.theme-olive {
+    background: var(--color-olive);
+    --card: var(--color-olive);
+    --fg: #ffffff;
+    --muted: rgb(255 255 255 / 0.72);
+    --line: rgb(255 255 255 / 0.32);
+    --tile: rgb(0 0 0 / 0.12);
+    --accent: #ffffff;
+}
+
+.theme-paper {
+    background: var(--color-paper);
+    --card: var(--color-paper);
+    --fg: var(--color-ink);
+    --muted: var(--color-muted);
+    --line: var(--color-line);
+    --tile: #ffffff;
+    --accent: var(--color-laravel);
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fill {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
